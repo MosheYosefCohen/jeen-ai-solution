@@ -1,0 +1,6 @@
+pypdf
+python-docx
+google-genai
+psycopg[binary]
+pgvector
+python-dotenv
