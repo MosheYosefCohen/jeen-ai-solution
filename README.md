@@ -1,10 +1,10 @@
-# Jeen AI Solution - Document Indexing
+# Jeen AI Solution
 
 ## Overview
 
-A Python script that indexes PDF/DOCX documents into a PostgreSQL vector database for RAG (Retrieval-Augmented Generation) applications.
+**Part 1** — A Python script that indexes PDF/DOCX documents into a PostgreSQL vector database using Google Gemini embeddings.
 
-The script extracts text, splits it into chunks using a chosen strategy, generates embeddings via Google Gemini API, and stores everything in PostgreSQL with pgvector.
+**Part 2** — A Langflow agent with a custom Gmail component that can send emails via Gmail API or answer general questions.
 
 ## Requirements
 
@@ -86,17 +86,40 @@ python index_documents.py data.pdf --strategy fixed
 | `split_strategy` | TEXT | Chunking strategy used |
 | `created_at` | TIMESTAMPTZ | Insertion timestamp |
 
+## Part 2 — Langflow Gmail Agent
+
+A Langflow flow with an Agent that can:
+- **Send emails** via a custom Gmail component (using Gmail API with OAuth2)
+- **Answer general questions** directly without using tools
+
+The agent uses decision logic to determine whether a user request requires sending an email or a direct response.
+
+### Files
+
+- `langflow/flow.json` — Exported Langflow flow (import in Langflow to use)
+- `langflow/screenshots/` — Conversation, full flow, and sent email screenshots
+
+### Setup
+
+1. Install [Langflow Desktop](https://www.langflow.org/)
+2. Import `langflow/flow.json`
+3. Configure the Gmail Sender component with your OAuth credentials JSON (from Google Cloud Console)
+4. Configure the Agent with your Gemini API key
+
 ## Project Structure
 
 ```
 jeen-ai-solution/
-├── index_documents.py      # Main script
+├── index_documents.py      # Main script (Part 1)
 ├── requirements.txt        # Python dependencies
 ├── docker-compose.yml      # PostgreSQL + pgvector
 ├── .env.example            # Environment variables template
 ├── .gitignore
 ├── README.md
 └── langflow/               # Part 2 - Langflow Agent
-    ├── flow.json
+    ├── flow.json           # Exported flow
     └── screenshots/
+        ├── 1-conversation.png
+        ├── 2-full-flow.png
+        └── 3-sent-email.png
 ```
